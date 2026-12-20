@@ -51,7 +51,8 @@ public class Borne implements ServiceBorne {
         }
         empruntCourant.ajouterExemplaire(e);
         Livre l = e.getLivre();
-        return new Pret(e.getRfid(), l.getTitre(), l.getAuteur(), empruntCourant.getDateRetour());
+        return new Pret(e.getRfid(), l.getTitre(), l.getAuteur(), l.getEdition(),
+                l.getAnneeParution(), l.getNombrePages(), e.estDisponible(), empruntCourant.getDateRetour());
     }
 
     /**

@@ -1,6 +1,7 @@
 package borne.affaires;
 
 import borne.api.BorneException;
+import borne.api.Pret;
 import borne.api.TypeRecu;
 
 import java.io.IOException;
@@ -65,14 +66,20 @@ public class TestDonnees {
         // Intégration avec la Borne du Rôle 1 (événements-système du DSS)
         Borne b = GestionDonnees.creerBorne();
         verifier("Identification de Sara", "Sara".equals(b.identifierUsager("sara123", "12345")));
-        verifier("Saisie 10000003 → Les misérables",
-                "Les misérables".equals(b.saisirExemplaire("10000003").titre()));
+        Pret pret = b.saisirExemplaire("10000003");
+        verifier("Saisie 10000003 → Les misérables", "Les misérables".equals(pret.titre()));
+        verifier("Métadonnées du livre transmises à la borne",
+                !pret.edition().isEmpty() && pret.anneeParution() > 0 && pret.nombrePages() > 0);
+        verifier("Disponibilité transmise à la borne", pret.disponible());
         verifier("Exemplaire déjà emprunté refusé par la borne",
                 refuse(() -> b.saisirExemplaire("10000007")));
         verifier("RFID inconnu refusé par la borne", refuse(() -> b.saisirExemplaire("99999999")));
         b.terminerEmprunt();
         String recu = b.choisirRecu(TypeRecu.IMPRIME);
         verifier("Reçu contient le titre", recu.contains("Les misérables"));
+        verifier("Reçu contient l'édition, l'année et le nombre de pages",
+                recu.contains(pret.edition()) && recu.contains(String.valueOf(pret.anneeParution()))
+                        && recu.contains(String.valueOf(pret.nombrePages())));
 
         // 2. Fichiers fabriqués pour tester la robustesse du chargement
         Path tmp = Files.createTempDirectory("borne-test");

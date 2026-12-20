@@ -26,7 +26,8 @@ public class FenetreBorne extends JFrame {
     private final JTextArea resume = new JTextArea(10, 36);
     private final JButton terminer = bouton("Terminer", VERT);
     private final DefaultTableModel prets = new DefaultTableModel(
-            new String[] {"Titre", "Auteur", "Date de retour"}, 0) {
+            new String[] {"Titre", "Auteur", "Édition", "Année de parution", "Pages", "Disponibilité",
+                    "Date de retour"}, 0) {
         private static final long serialVersionUID = 1L;
         @Override
         public boolean isCellEditable(int l, int c) {
@@ -94,6 +95,11 @@ public class FenetreBorne extends JFrame {
         JTable table = new JTable(prets);
         table.setFont(TEXTE.deriveFont(16f));
         table.setRowHeight(32);
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        int[] largeurs = {160, 135, 120, 110, 60, 100, 105};
+        for (int i = 0; i < largeurs.length; i++) {
+            table.getColumnModel().getColumn(i).setPreferredWidth(largeurs[i]);
+        }
         table.getTableHeader().setReorderingAllowed(false);
 
         bonjour.setFont(TITRE);
@@ -165,7 +171,8 @@ public class FenetreBorne extends JFrame {
         }
         essayer(() -> {
             Pret p = service.saisirExemplaire(code);
-            prets.addRow(new Object[] {p.titre(), p.auteur(),
+            prets.addRow(new Object[] {p.titre(), p.auteur(), p.edition(),
+                    p.anneeParution(), p.nombrePages(), p.disponible() ? "Disponible" : "Emprunté",
                     p.dateRetour().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))});
             rfid.setText("");
             majCompteur();

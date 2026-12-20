@@ -95,8 +95,13 @@ public class Emprunt {
         sb.append("Date de retour : ").append(f.format(dateRetour)).append("\n\n");
         sb.append("Exemplaires empruntés (").append(exemplaires.size()).append(") :\n");
         for (Exemplaire e : exemplaires) {
-            sb.append(" - ").append(e.getLivre().getTitre())
-              .append(" (RFID ").append(e.getRfid()).append(")\n");
+            Livre livre = e.getLivre();
+            sb.append(" - ").append(livre.getTitre())
+              .append(" (RFID ").append(e.getRfid()).append(")\n")
+              .append("   Auteur : ").append(livre.getAuteur()).append('\n')
+              .append("   Édition : ").append(livre.getEdition()).append('\n')
+              .append("   Année de parution : ").append(livre.getAnneeParution()).append('\n')
+              .append("   Nombre de pages : ").append(livre.getNombrePages()).append('\n');
         }
         return sb.toString();
     }

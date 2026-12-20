@@ -9,7 +9,7 @@ Cette première version permet à un usager de s'identifier, de saisir des exemp
 - Identification avec un numéro de compte et un NIP de cinq chiffres.
 - Saisie manuelle d'un code RFID de huit chiffres.
 - Vérification du compte, du NIP, du code RFID et de l'exemplaire.
-- Affichage du nombre de documents, des titres, des auteurs et des dates de retour.
+- Affichage des titres, auteurs, éditions, années de parution, nombres de pages, disponibilités et dates de retour.
 - Retour à l'étape de saisie avant l'enregistrement définitif.
 - Annulation d'un emprunt sans modification du registre des emprunts.
 - Choix du reçu imprimé, du reçu par courriel ou de l'absence de reçu.
@@ -22,16 +22,11 @@ Cette première version permet à un usager de s'identifier, de saisir des exemp
 | `sara123` | `12345` | Sara |
 | `oscar456` | `54321` | Oscar |
 
-## Catalogue simulé
+## Catalogue de livres
 
-Le prototype charge actuellement le catalogue suivant en mémoire :
+L'application charge le catalogue depuis [`donnees/catalogue.xlsx`](./donnees/catalogue.xlsx) au démarrage. Le classeur contient les RFID, titres, auteurs, éditions, dates de parution, nombres de pages et statuts des exemplaires. Le fichier est également inclus dans le JAR, de sorte que le catalogue reste disponible même si l'application est lancée depuis un autre dossier.
 
-| RFID | Titre | Auteur |
-|---|---|---|
-| `00123456` | La peste | Albert Camus |
-| `00789012` | Les misérables | Victor Hugo |
-
-Pour le livrable complet du projet, le catalogue devra contenir une dizaine de livres et les informations demandées dans l'énoncé : RFID, titre, auteur, édition, date de parution et nombre de pages.
+`ServiceBorneSimule` conserve deux livres de démonstration codés en dur, mais la classe `Main` utilise le catalogue Excel via `GestionDonnees.creerBorne()`.
 
 ## Utilisation
 
@@ -49,23 +44,25 @@ Un code déjà emprunté ou déjà présent dans le panier courant est refusé.
 
 ```text
 src/
-  Main.java                     Point d'entrée de l'application
-  api/
-    BorneException.java         Erreur fonctionnelle affichée à l'usager
-    Pret.java                   Données d'un prêt
-    ServiceBorne.java           Contrat des événements-système
-    TypeRecu.java               Types de reçu disponibles
-  presentation/
-    FenetreBorne.java           Interface graphique Swing
-  simulation/
-    ServiceBorneSimule.java     Catalogue, usagers et logique simulée
+  borne/
+    Main.java                   Point d'entrée de l'application
+    affaires/                   Modèle et logique d'affaires
+    api/
+      BorneException.java       Erreur fonctionnelle affichée à l'usager
+      Pret.java                 Données d'un prêt
+      ServiceBorne.java         Contrat des événements-système
+      TypeRecu.java             Types de reçu disponibles
+    presentation/
+      FenetreBorne.java         Interface graphique Swing
+    simulation/
+      ServiceBorneSimule.java   Catalogue, usagers et logique simulée
   borne-demo.jar                Distribution actuelle du projet
 architecture/
   demo/                         Ressources de démonstration
   diagrammes/                   Emplacement prévu pour les diagrammes UML
 ```
 
-La classe `Main` branche actuellement `ServiceBorneSimule`. La modification d'une seule ligne permettrait de remplacer cette implémentation par un vrai service respectant le contrat `ServiceBorne`.
+La classe `Main` branche actuellement `GestionDonnees.creerBorne()`, qui charge le catalogue et les usagers depuis les classeurs Excel.
 
 ## Prérequis
 
@@ -85,7 +82,7 @@ La classe `Main` branche actuellement `ServiceBorneSimule`. La modification d'un
 
 1. Ouvrir le dossier racine dans VS Code.
 2. Attendre la détection du projet Java.
-3. Ouvrir `src/Main.java`, puis choisir **Run Java**.
+3. Ouvrir `src/borne/Main.java`, puis choisir **Run Java**.
 
 ### Avec le terminal
 
@@ -100,11 +97,11 @@ java -cp bin borne.Main
 Pour générer un fichier JAR exécutable :
 
 ```powershell
-jar --create --file src/borne-demo.jar --main-class borne.Main -C bin .
+jar --create --file src/borne-demo.jar --main-class borne.Main -C bin . -C . donnees
 java -jar src/borne-demo.jar
 ```
 
-Le JAR actuel se trouve dans `src/borne-demo.jar`. Le créer avec la commande ci-dessus est recommandé si le contenu des classes a été recompilé.
+La commande inclut les sources de données Excel dans le JAR. Le JAR se trouve dans `src/borne-demo.jar`.
 
 ## Livrables du projet
 

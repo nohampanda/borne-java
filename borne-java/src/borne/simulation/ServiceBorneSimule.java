@@ -11,8 +11,8 @@ public class ServiceBorneSimule implements ServiceBorne {
             "sara123", new String[] {"Sara", "12345"},
             "oscar456", new String[] {"Oscar", "54321"});
     private final Map<String, String[]> catalogue = Map.of(
-            "00123456", new String[] {"La peste", "Albert Camus"},
-            "00789012", new String[] {"Les misérables", "Victor Hugo"});
+            "00123456", new String[] {"La peste", "Albert Camus", "Gallimard", "1947", "335"},
+            "00789012", new String[] {"Les misérables", "Victor Hugo", "A. Lacroix", "1862", "1488"});
     private final Set<String> empruntes = new HashSet<>();
     private final List<Pret> panier = new ArrayList<>();
 
@@ -35,7 +35,8 @@ public class ServiceBorneSimule implements ServiceBorne {
         if (empruntes.contains(code) || panier.stream().anyMatch(p -> p.codeRfid().equals(code))) {
             throw new BorneException("Cet exemplaire est déjà emprunté.");
         }
-        Pret pret = new Pret(code, livre[0], livre[1], LocalDate.now().plusDays(14));
+        Pret pret = new Pret(code, livre[0], livre[1], livre[2],
+                Integer.parseInt(livre[3]), Integer.parseInt(livre[4]), true, LocalDate.now().plusDays(14));
         panier.add(pret);
         return pret;
     }
@@ -53,7 +54,11 @@ public class ServiceBorneSimule implements ServiceBorne {
         StringBuilder recu = new StringBuilder("Reçu de prêt\n\n");
         for (Pret p : panier) {
             empruntes.add(p.codeRfid());
-            recu.append(p.titre()).append("\n   à retourner le ").append(f.format(p.dateRetour())).append('\n');
+            recu.append(p.titre())
+                    .append("\n   Édition : ").append(p.edition())
+                    .append("\n   Année de parution : ").append(p.anneeParution())
+                    .append("\n   Nombre de pages : ").append(p.nombrePages())
+                    .append("\n   À retourner le ").append(f.format(p.dateRetour())).append('\n');
         }
         panier.clear();
         return type == TypeRecu.AUCUN ? "" : recu.toString();
