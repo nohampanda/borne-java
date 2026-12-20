@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        "borne-java/src"
+    ],
+    "java.project.outputPath": "borne-java/bin",
+    "java.project.referencedLibraries": [
+        "borne-java/lib/**/*.jar"
+    ]
+}

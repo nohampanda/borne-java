@@ -35,7 +35,7 @@ public class ServiceBorneSimule implements ServiceBorne {
         if (empruntes.contains(code) || panier.stream().anyMatch(p -> p.codeRfid().equals(code))) {
             throw new BorneException("Cet exemplaire est déjà emprunté.");
         }
-        Pret pret = new Pret(code, livre[0], livre[1], LocalDate.now().plusDays(21));
+        Pret pret = new Pret(code, livre[0], livre[1], LocalDate.now().plusDays(14));
         panier.add(pret);
         return pret;
     }
