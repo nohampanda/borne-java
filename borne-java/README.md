@@ -1,118 +1,106 @@
 # Borne de prêt en libre-service
 
-Application Java de démonstration pour le projet **INF1163 - Modélisation et conception orientée objet** (Université du Québec en Outaouais).
+Prototype Java Swing réalisé pour le projet **INF1163 — Modélisation et conception orientée objet** de l’Université du Québec en Outaouais (automne 2026). Il simule le parcours d’un usager qui s’identifie, saisit les codes RFID des livres à emprunter et choisit un type de reçu.
 
-Cette première version permet à un usager de s'identifier, de saisir des exemplaires de livres par leur code RFID, de visualiser les prêts proposés et de choisir un type de reçu. La lecture RFID est simulée : l'usager saisit directement un code numérique.
+La lecture RFID est simulée par la saisie au clavier. Le catalogue et les usagers sont chargés depuis des classeurs Excel; aucune base de données ni librairie externe n’est nécessaire.
 
 ## Fonctionnalités
 
 - Identification avec un numéro de compte et un NIP de cinq chiffres.
-- Saisie manuelle d'un code RFID de huit chiffres.
-- Vérification du compte, du NIP, du code RFID et de l'exemplaire.
-- Affichage des titres, auteurs, éditions, années de parution, nombres de pages, disponibilités et dates de retour.
-- Retour à l'étape de saisie avant l'enregistrement définitif.
-- Annulation d'un emprunt sans modification du registre des emprunts.
-- Choix du reçu imprimé, du reçu par courriel ou de l'absence de reçu.
-- Séparation de l'interface graphique, du contrat applicatif et du serveur simulé.
+- Saisie et validation de codes RFID de huit chiffres.
+- Rejet des RFID inconnus, déjà empruntés ou saisis deux fois dans le même panier.
+- Affichage des informations du livre : titre, auteur, édition, année de parution, nombre de pages et disponibilité.
+- Emprunt de 1 à 10 exemplaires, avec une date de retour calculée à 14 jours.
+- Retour à la saisie avant confirmation et annulation de la session.
+- Choix d’un reçu imprimé, par courriel ou sans reçu.
 
-## Comptes disponibles
+## Comptes de démonstration
 
-| Numéro de compte | NIP | Nom |
+| Numéro de compte | NIP | Usager |
 |---|---:|---|
 | `sara123` | `12345` | Sara |
 | `oscar456` | `54321` | Oscar |
 
-## Catalogue de livres
+## Catalogue et données
 
-L'application charge le catalogue depuis [`donnees/catalogue.xlsx`](./donnees/catalogue.xlsx) au démarrage. Le classeur contient les RFID, titres, auteurs, éditions, dates de parution, nombres de pages et statuts des exemplaires. Le fichier est également inclus dans le JAR, de sorte que le catalogue reste disponible même si l'application est lancée depuis un autre dossier.
+Le démarrage configuré dans [`Main.java`](./src/borne/Main.java) appelle `GestionDonnees.creerBorne()`. `DepotExcel` charge les classeurs suivants :
 
-`ServiceBorneSimule` conserve deux livres de démonstration codés en dur, mais la classe `Main` utilise le catalogue Excel via `GestionDonnees.creerBorne()`.
+- [`donnees/catalogue.xlsx`](./donnees/catalogue.xlsx) : une ligne par exemplaire, avec RFID, titre, auteur, édition, date de parution (année), nombre de pages et statut facultatif.
+- [`donnees/usagers.xlsx`](./donnees/usagers.xlsx) : comptes, NIP et renseignements sur les usagers.
 
-## Utilisation
+Le catalogue actuel comprend **10 livres et 14 exemplaires**. Les lignes correspondant au même titre, auteur, édition et année sont regroupées sous un même livre. Le statut des exemplaires est chargé au démarrage; les changements de statut effectués pendant l’exécution restent en mémoire et ne sont pas réécrits dans le classeur.
 
-1. Lancer l'application.
-2. Entrer un numéro de compte et son NIP.
-3. Saisir un code RFID de huit chiffres pour ajouter un exemplaire.
-4. Ajouter les autres exemplaires sur la tablette simulée.
-5. Cliquer sur **Terminer**.
-6. Choisir un reçu imprimé, un reçu par courriel ou aucun reçu.
-7. Utiliser **Revenir en arrière** pour modifier les documents avant l'enregistrement ou **Annuler** pour abandonner la session.
+Le JAR [`src/borne-demo.jar`](./src/borne-demo.jar) contient les deux classeurs. Si les fichiers Excel sont trouvés dans le dossier `donnees` du projet, ils sont utilisés en priorité; sinon, l’application utilise les ressources intégrées au JAR.
 
-Un code déjà emprunté ou déjà présent dans le panier courant est refusé.
+## Parcours dans l’application
 
-## Structure du projet
+1. Lancer l’application et entrer un compte de démonstration et son NIP.
+2. Saisir le RFID d’un exemplaire disponible. Par exemple, `10000003` est utilisé dans les tests.
+3. Vérifier les informations et la disponibilité affichées dans la liste des prêts.
+4. Ajouter d’autres exemplaires, revenir en arrière ou annuler la session.
+5. Cliquer sur **Terminer**, puis choisir le type de reçu.
 
-```text
-src/
-  borne/
-    Main.java                   Point d'entrée de l'application
-    affaires/                   Modèle et logique d'affaires
-    api/
-      BorneException.java       Erreur fonctionnelle affichée à l'usager
-      Pret.java                 Données d'un prêt
-      ServiceBorne.java         Contrat des événements-système
-      TypeRecu.java             Types de reçu disponibles
-    presentation/
-      FenetreBorne.java         Interface graphique Swing
-    simulation/
-      ServiceBorneSimule.java   Catalogue, usagers et logique simulée
-  borne-demo.jar                Distribution actuelle du projet
-architecture/
-  demo/                         Ressources de démonstration
-  diagrammes/                   Emplacement prévu pour les diagrammes UML
-```
+Les choix « imprimé » et « par courriel » produisent le récapitulatif affiché par le prototype; aucun service d’impression ni d’envoi de courriel n’est connecté.
 
-La classe `Main` branche actuellement `GestionDonnees.creerBorne()`, qui charge le catalogue et les usagers depuis les classeurs Excel.
+## Organisation du code
+
+| Emplacement | Rôle |
+|---|---|
+| `src/borne/Main.java` | Point d’entrée; configure la borne avec les données Excel. |
+| `src/borne/presentation/` | Interface graphique Swing (`FenetreBorne`). |
+| `src/borne/api/` | Contrat entre l’interface et la logique d’affaires, données de prêt et erreurs. |
+| `src/borne/affaires/` | Règles d’emprunt, modèles métier, catalogue et chargement Excel. |
+| `src/borne/simulation/` | Service simulé alternatif, non sélectionné par `Main`. |
+| `donnees/` | Classeurs Excel de développement. |
+| `architecture/demo/` | Captures d’écran des parcours courants et des erreurs. |
+| `architecture/annexe/contribution.md` | Annexe à compléter avec les contributions réelles des membres. |
+| `architecture/diagrammes/` | Dossier destiné aux diagrammes UML du livrable. |
+| `src/borne-demo.jar` | Distribution exécutable de l’application. |
 
 ## Prérequis
 
-- Java Development Kit (JDK) 17 ou plus récent.
-- Eclipse IDE for Java Developers ou Visual Studio Code avec l'extension Java.
-- Aucune librairie externe n'est utilisée.
+- JDK 17 ou plus récent.
+- Pour modifier le projet : Eclipse IDE for Java Developers ou Visual Studio Code avec l’extension Java.
+- Aucune dépendance externe.
 
-## Compilation et exécution
+## Compiler, tester et exécuter
 
-### Dans Eclipse
+Exécuter les commandes depuis le dossier du projet, celui qui contient `README.md`.
 
-1. Importer le dossier racine du projet comme projet Java.
-2. Vérifier que `src` est configuré comme dossier des sources.
-3. Exécuter la classe `borne.Main`.
+### Compilation
 
-### Dans VS Code
-
-1. Ouvrir le dossier racine dans VS Code.
-2. Attendre la détection du projet Java.
-3. Ouvrir `src/borne/Main.java`, puis choisir **Run Java**.
-
-### Avec le terminal
-
-Depuis la racine du projet :
+Dans PowerShell :
 
 ```powershell
 New-Item -ItemType Directory -Force bin | Out-Null
 javac -d bin (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object FullName)
+```
+
+### Tests du catalogue et de la logique d’affaires
+
+À exécuter depuis le dossier du projet afin que les fichiers Excel de `donnees/` soient trouvés :
+
+```powershell
+java -cp bin borne.affaires.TestDonnees
+```
+
+Les tests vérifient notamment le chargement des 10 livres et 14 exemplaires, les RFID, les comptes et les opérations d’emprunt.
+
+### Lancer depuis les classes compilées
+
+```powershell
 java -cp bin borne.Main
 ```
 
-Pour générer un fichier JAR exécutable :
+### Reconstruire et lancer le JAR
+
+Après la compilation, inclure les classeurs Excel dans le JAR :
 
 ```powershell
 jar --create --file src/borne-demo.jar --main-class borne.Main -C bin . -C . donnees
 java -jar src/borne-demo.jar
 ```
 
-La commande inclut les sources de données Excel dans le JAR. Le JAR se trouve dans `src/borne-demo.jar`.
+## Documentation du projet
 
-## Livrables du projet
-
-Le livrable final doit réunir :
-
-- le cas d'utilisation **Emprunter documents** au format détaillé, sur deux colonnes;
-- le diagramme DSS UML identifiant les événements-système;
-- le diagramme de classes de la couche d'affaires;
-- le catalogue tabulaire des livres;
-- le code source Java documenté;
-- le fichier JAR de l'application;
-- les instructions de compilation, d'exécution et d'utilisation;
-- une annexe mentionnant la contribution de chaque membre de l'équipe.
-
+L’énoncé demande un livrable final unique au format Word ou PDF comprenant le cas d’utilisation détaillé, le DSS, le diagramme des classes d’affaires, le catalogue tabulaire, les instructions d’utilisation et l’annexe des contributions. Les captures d’écran et le modèle d’annexe sont présents dans `architecture/`; les diagrammes UML et le document final doivent y être ajoutés ou assemblés avant la remise. Ce README décrit le code et son exécution, mais ne remplace pas ce livrable.
