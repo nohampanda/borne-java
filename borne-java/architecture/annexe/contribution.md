@@ -35,14 +35,19 @@ Cette annexe synthétise la contribution des quatre membres, comme demandé dans
 
 ## Membre 3
 
-- **Nom :** ______________________________________________
-- **Responsabilités dans le projet :** ____________________
+- **Nom :** Ndayibagira, Alex
+- **Responsabilités dans le projet :** Rôle 2 — catalogue et gestion des données (livres, exemplaires, données de test, chargement des fichiers, recherche par RFID).
 
 | Tâche accomplie | Contribution précise | Livrable ou preuve (fichier, diagramme, test, etc.) |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Catalogue des livres | Création du catalogue de 10 livres et 14 exemplaires (RFID de 8 chiffres), avec une colonne `Statut` pour tester le cas « exemplaire déjà emprunté ». | `donnees/catalogue.xlsx` |
+| Données des usagers de test | Préparation des comptes de Sara (`sara123`) et d'Oscar (`oscar456`) avec des NIP uniques de 5 chiffres. | `donnees/usagers.xlsx` |
+| Classes du catalogue | `Livre`, `Exemplaire`, `StatutExemplaire` et `CatalogueLivres` : un livre peut avoir plusieurs exemplaires, chacun identifié par son RFID. | `src/borne/affaires/` |
+| Chargement des données | `DepotDonnees` (interface), `DepotExcel` et `LecteurXlsx` : lecture des fichiers Excel sans librairie externe, avec messages d'erreur indiquant le fichier et la ligne fautive. | `src/borne/affaires/DepotExcel.java`, `LecteurXlsx.java` |
+| Recherche par RFID | Méthode `trouverExemplaire(rfid)` du catalogue, utilisée par la borne à chaque saisie d'exemplaire. | `src/borne/affaires/CatalogueLivres.java` |
+| Démarrage du système | `GestionDonnees.creerBorne()` charge le catalogue et les usagers, puis crée la borne appelée dans `Main`. | `src/borne/affaires/GestionDonnees.java`, `src/borne/Main.java` |
+| Tests | Tests du chargement, de la recherche RFID et de l'intégration avec `Borne` ; démonstration en console. | `TestDonnees.java`, `DemoCatalogue.java` |
+| Rapport | Rédaction de la section 5 (catalogue et données de test). | Rapport du projet |
 
 ## Membre 4
 
