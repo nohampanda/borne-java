@@ -22,14 +22,16 @@ Cette annexe synthétise la contribution des quatre membres, comme demandé dans
 
 ## Membre 2
 
-- **Nom :** ______________________________________________
-- **Responsabilités dans le projet :** ____________________
+- **Nom :** Gnanvo, Elafissou Noham Christ-Alex
+- **Responsabilités dans le projet :** Rôle 1 — gestion des usagers et des emprunts (logique de la couche d'affaires), dépôt GitHub.
 
 | Tâche accomplie | Contribution précise | Livrable ou preuve (fichier, diagramme, test, etc.) |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Classes de la couche d'affaires | Contrôleur `Borne` (implémente `ServiceBorne`), `Usager`, `RegistreUsagers`, `Emprunt` : identification, saisie RFID, règles d'emprunt, reçu. | `src/borne/affaires/` |
+| Gestion des erreurs | Vérification du NIP, du format RFID, des doublons, de la limite de 10 et des exemplaires déjà empruntés, avec `BorneException`. | `src/borne/affaires/Borne.java` |
+| Rapport | Rédaction des sections 4.1 (description des classes) et 4.2 (démarrage du système). | Rapport du projet |
+| Vérification de l'intégration | Relecture du rapport et du code, liste des correctifs (noms du DSS, NIP, durée, JAR). | Messages à l'équipe |
+| Dépôt GitHub | Création du dépôt et gestion des accès des membres. | `github.com/nohampanda/borne-java` |
 
 ## Membre 3
 
