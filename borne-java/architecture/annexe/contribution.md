@@ -51,13 +51,15 @@ Cette annexe synthétise la contribution des quatre membres, comme demandé dans
 
 ## Membre 4
 
-- **Nom :** ______________________________________________
-- **Responsabilités dans le projet :** ____________________
+- **Nom :** Yoda, Dalaké Armel Landry
+- **Responsabilités dans le projet :** Rôle 4 — modélisation UML, intégration et documentation.
 
 | Tâche accomplie | Contribution précise | Livrable ou preuve (fichier, diagramme, test, etc.) |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Cas d'utilisation détaillé | Rédaction du cas « Emprunter documents » au format détaillé sur deux colonnes : fiche descriptive, scénario principal et scénarios alternatifs. | Section 2 du rapport |
+| Diagramme de séquence système | Réalisation du DSS et identification des cinq événements-système (`identifierUsager`, `saisirExemplaire`, `terminerEmprunt`, `choisirRecu`, `annuler`). | Section 3 du rapport, figure 3.1 |
+| Diagramme des classes d'affaires | Participation à la conception du diagramme de la couche d'affaires (interface `ServiceBorne`, classes `Borne`, `Emprunt`, `Usager`, `Livre`, `Exemplaire`, dépôts de données). | Section 4 du rapport, figure 4.1 |
+| Cohérence diagrammes et code | Vérification des diagrammes par rapport au code source et correction des écarts (noms des événements, messages d'erreur, NIP d'Oscar, RFID du tableau du catalogue, nom du dossier de données). | Rapport corrigé |
+| Intégration du rapport | Intégration de ses sections dans le rapport commun et relecture. | Rapport final |
 
 
